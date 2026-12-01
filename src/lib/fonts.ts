@@ -4,7 +4,7 @@
 import "@fontsource-variable/geist/index.css";
 import "@fontsource-variable/geist-mono/index.css";
 
-export type FontSet = "bricolage" | "geist" | "syne" | "grotesk" | "unbounded" | "serif" | "engraved" | "plex";
+export type FontSet = "bricolage" | "geist" | "syne" | "grotesk" | "unbounded" | "serif" | "plex";
 
 type Spec = {
   display: string;
@@ -52,15 +52,6 @@ export const FONT_SETS: Record<FontSet, Spec> = {
     em: "italic",
     scale: 1.12,
     load: () => Promise.all([import("@fontsource/instrument-serif/400.css"), import("@fontsource/instrument-serif/400-italic.css")]),
-  },
-  // Engraved, official: a high-contrast Garamond for headlines, deeds and certificates (DEED).
-  engraved: {
-    display: '"Cormorant Garamond Variable"',
-    weight: 600,
-    tracking: "-0.015em",
-    em: "italic",
-    scale: 1.1,
-    load: () => Promise.all([import("@fontsource-variable/cormorant-garamond/wght.css"), import("@fontsource-variable/cormorant-garamond/wght-italic.css")]),
   },
   // Industrial: IBM Plex all the way down.
   plex: {

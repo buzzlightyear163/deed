@@ -2716,362 +2716,7 @@ html[data-stage="mark"],
   }
 }
 
-/* ───────── deeds (FEATURES.deeds): the certificate, the seal and the registry desk ───────── */
-.deed {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1000 / 640;
-  container-type: inline-size;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background:
-    radial-gradient(120% 90% at 18% 0%, rgb(var(--accent-rgb) / 0.075), transparent 55%),
-    radial-gradient(80% 70% at 100% 100%, rgb(var(--brand-rgb) / 0.08), transparent 60%),
-    linear-gradient(165deg, var(--panel2), var(--bg2) 70%);
-  box-shadow:
-    0 50px 90px -40px rgb(var(--shadow-rgb) / 0.85),
-    0 0 0 1px var(--line2),
-    inset 0 1px 0 rgb(var(--accent-rgb) / 0.08);
-  overflow: hidden;
-}
-.deed-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.deed-band {
-  fill: none;
-  stroke: var(--accent);
-  stroke-opacity: 0.42;
-  stroke-width: 1.3;
-}
-.deed-band.thin {
-  stroke-opacity: 0.28;
-  stroke-width: 1;
-}
-.deed-band.corner {
-  stroke-opacity: 0.4;
-  stroke-width: 1;
-}
-.deed-hair {
-  fill: none;
-  stroke: var(--accent);
-  stroke-opacity: 0.2;
-  stroke-width: 1.2;
-}
-.deed-sec {
-  stroke: var(--accent);
-  stroke-opacity: 0.045;
-  stroke-width: 1;
-}
-.deed-body {
-  position: absolute;
-  left: 10cqw;
-  right: 10cqw;
-  top: 9.6cqw;
-  bottom: 9.2cqw;
-  display: flex;
-  flex-direction: column;
-}
-.deed {
-  font-variant-numeric: lining-nums;
-}
-.deed-top {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: baseline;
-  gap: 2cqw;
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.55cqw;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-bottom: 1.6cqw;
-  border-bottom: 1px solid var(--line2);
-}
-.deed-top span:last-child {
-  text-align: right;
-}
-.deed-kind {
-  font-size: 2.05cqw;
-  color: var(--accent);
-}
-.deed-ticker {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 11.4cqw;
-  line-height: 0.92;
-  letter-spacing: -0.005em;
-  margin-top: 2.8cqw;
-  background: linear-gradient(180deg, var(--em-a) 10%, var(--em-b) 75%, var(--em-c) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: deed-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  white-space: nowrap;
-}
-.deed-dollar {
-  font-size: 0.56em;
-  vertical-align: 0.62em;
-  margin-right: 0.05em;
-}
-.deed-only {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: 3cqw;
-  color: var(--soft);
-  margin-top: 1.4cqw;
-}
-.deed-fields {
-  margin: auto 0 0;
-  width: 63%;
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 1.6cqw 3.6cqw;
-}
-.deed-fields dt {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 1.6cqw;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.4cqw;
-  white-space: nowrap;
-}
-.deed-fields dd {
-  margin: 0;
-  font-size: 2.15cqw;
-  color: var(--text);
-  padding-bottom: 0.7cqw;
-  border-bottom: 1px solid var(--line2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.deed-action {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-}
-.deed-action .btn-primary {
-  font-size: max(13px, 1.7cqw);
-}
-.deed-open .deed-ticker {
-  background: none;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(var(--accent-rgb) / 0.7);
-}
-.deed-open .deed-fields {
-  display: none;
-}
-.deed-open .deed-only {
-  color: var(--ok);
-}
-@keyframes deed-in {
-  from {
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateY(0.12em);
-  }
-  to {
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
-}
-
-.seal {
-  position: absolute;
-  width: 23cqw;
-  right: 8.6cqw;
-  bottom: 7.6cqw;
-  filter: drop-shadow(0 0.8cqw 1.6cqw rgb(0 0 0 / 0.55));
-  transition: filter 0.5s, opacity 0.5s;
-}
-.seal-open {
-  filter: grayscale(1);
-  opacity: 0.22;
-}
-.seal-edge {
-  stroke: var(--brand2);
-  stroke-width: 1;
-}
-.seal-line {
-  fill: none;
-  stroke: var(--brand2);
-  stroke-opacity: 0.6;
-  stroke-width: 1;
-}
-.seal-words {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 12.5px;
-  fill: var(--brand2);
-}
-.seal-rose path,
-.seal-rose2 path {
-  fill: none;
-  stroke: var(--brand2);
-  stroke-opacity: 0.62;
-  stroke-width: 0.85;
-}
-.seal-rose2 path {
-  stroke-opacity: 0.4;
-}
-.seal-rose.spin {
-  transform-box: view-box;
-  transform-origin: 100px 100px;
-  animation: seal-spin 140s linear infinite;
-}
-.seal-d {
-  font-family: var(--display);
-  font-weight: 600;
-  font-style: italic;
-  font-size: 46px;
-  fill: var(--brand2);
-}
-@keyframes seal-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* the registry desk (hero) */
-.deedvis {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-}
-.dv-q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  height: 58px;
-  padding: 0 18px 0 20px;
-  border: 1px solid var(--line2);
-  border-radius: 10px;
-  background: rgb(var(--panel-rgb) / 0.78);
-  backdrop-filter: blur(6px);
-}
-.dv-q:focus-within {
-  border-color: var(--line3);
-}
-.dv-q-in {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-family: var(--display);
-  font-size: 25px;
-  min-width: 0;
-  cursor: text;
-}
-.dv-q-w {
-  font-style: italic;
-  color: var(--muted);
-}
-.dv-q-d {
-  color: var(--brand);
-  font-weight: 600;
-}
-.dv-q input {
-  width: 6.6em;
-  max-width: 7.4em;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  padding: 0;
-  font: inherit;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text);
-  border-bottom: 1px dashed var(--line3);
-}
-.dv-q input::placeholder {
-  color: var(--dim);
-}
-.dv-a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.dv-a i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 10px currentColor;
-}
-.dv-a.taken {
-  color: var(--accent);
-}
-.dv-foot {
-  min-height: 18px;
-  display: flex;
-  justify-content: center;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-}
-.dv-dots {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.dv-dots b {
-  width: 18px;
-  height: 2px;
-  background: var(--line2);
-  transition: background 0.4s;
-}
-.dv-dots b.on {
-  background: var(--accent);
-}
-.dv-out {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--down2);
-}
-.dv-out i {
-  width: 7px;
-  height: 7px;
-  transform: rotate(45deg);
-  background: var(--down);
-}
-@media (max-width: 980px) {
-  .deedvis {
-    gap: 10px;
-  }
-  .dv-q {
-    height: 48px;
-    padding: 0 12px 0 14px;
-  }
-  .dv-q-in {
-    font-size: 19px;
-    gap: 6px;
-  }
-  .dv-a {
-    font-size: 10.5px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .deed-ticker {
-    animation: none;
-  }
-  .seal-rose.spin {
-    animation: none;
-  }
-}
+/* ───────── deeds (FEATURES.deeds) ───────── */
 .coming {
   display: inline-block;
   font-size: 10.5px;
@@ -3083,85 +2728,6 @@ html[data-stage="mark"],
   padding: 1px 6px;
   margin-right: 6px;
   vertical-align: 1px;
-}
-.iss-s {
-  display: none;
-}
-@container (max-width: 520px) {
-  .deed-top {
-    grid-template-columns: 1fr auto;
-    font-size: 2.2cqw;
-    letter-spacing: 0.14em;
-  }
-  .deed-top span:last-child {
-    display: none;
-  }
-  .deed-kind {
-    font-size: 2.5cqw;
-    text-align: right;
-  }
-  .deed-only {
-    font-size: 3.5cqw;
-  }
-  .deed-fields {
-    width: 62%;
-    gap: 1.4cqw 4cqw;
-  }
-  .deed-fields > div:nth-child(n + 3) {
-    display: none;
-  }
-  .deed-fields dt {
-    font-size: 2.1cqw;
-    letter-spacing: 0.1em;
-  }
-  .deed-fields dd {
-    font-size: 2.8cqw;
-  }
-  .iss-l {
-    display: none;
-  }
-  .iss-s {
-    display: inline;
-  }
-}
-.coming {
-  display: inline-block;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brand);
-  border: 1px solid rgb(var(--brand-rgb) / 0.45);
-  border-radius: 4px;
-  padding: 1px 6px;
-  margin-right: 6px;
-  vertical-align: 1px;
-}
-@container (max-width: 480px) {
-  .deed-top {
-    font-size: 2.3cqw;
-    letter-spacing: 0.14em;
-  }
-  .deed-kind {
-    font-size: 2.6cqw;
-  }
-  .deed-top span:first-child,
-  .deed-top span:last-child {
-    font-size: 2.1cqw;
-  }
-  .deed-only {
-    font-size: 3.6cqw;
-  }
-  .deed-fields {
-    width: 64%;
-    gap: 1.4cqw 3cqw;
-  }
-  .deed-fields dt {
-    font-size: 2.2cqw;
-    letter-spacing: 0.1em;
-  }
-  .deed-fields dd {
-    font-size: 2.8cqw;
-  }
 }
 
 /* the registry page */
@@ -3381,7 +2947,7 @@ a.reg-row:hover {
 }
 .reg-next {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 230px 1fr;
   gap: 24px;
   align-items: center;
   border: 1px dashed var(--line3);
@@ -3389,11 +2955,8 @@ a.reg-row:hover {
   padding: 22px 26px;
   margin-bottom: 30px;
 }
-.reg-seal {
-  position: static;
-  width: 100%;
-  filter: grayscale(0.6);
-  opacity: 0.55;
+.reg-card {
+  opacity: 0.85;
 }
 .reg-next h3 {
   font-family: var(--display);
@@ -3452,9 +3015,6 @@ a.reg-row:hover {
 .deed-record-a .coming {
   margin: 0;
 }
-.deed-pending .seal {
-  opacity: 0.4;
-}
 
 @media (max-width: 980px) {
   .deed-sec-wrap {
@@ -3497,8 +3057,11 @@ a.reg-row:hover {
     display: none;
   }
   .reg-next {
-    grid-template-columns: 70px 1fr;
+    grid-template-columns: 1fr;
     padding: 18px;
+  }
+  .reg-card {
+    max-width: 260px;
   }
   .reg-az {
     top: 76px;
@@ -3528,3 +3091,390 @@ a.reg-row:hover {
 }
 .tre-stats > div:nth-child(3) { grid-column: 1 / -1; }
 body { font-variant-numeric: lining-nums; }
+
+/* ───────── DEED hero looks (CustomVisual) ───────── */
+.dq {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 58px;
+  padding: 0 18px 0 20px;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  background: rgb(var(--panel-rgb) / 0.72);
+  backdrop-filter: blur(8px);
+}
+.dq:focus-within {
+  border-color: var(--line3);
+}
+.dq-in {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: calc(24px * var(--display-scale));
+  min-width: 0;
+  cursor: text;
+}
+.dq-w {
+  color: var(--dim);
+}
+.dq-d {
+  color: var(--accent);
+}
+.dq input {
+  min-width: 0;
+  max-width: 7.6em;
+  border: 0;
+  outline: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  border-bottom: 1px solid var(--line3);
+}
+.dq input::placeholder {
+  color: var(--soft);
+}
+.dq-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dq-a i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.dq-a.s-free {
+  color: var(--ok);
+}
+.dq-a.s-taken {
+  color: var(--accent3);
+}
+.dq-a.s-error {
+  color: var(--down);
+}
+.dq-foot {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.dq-dots {
+  display: flex;
+  gap: 6px;
+}
+.dq-dots b {
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line2);
+  transition: background 0.4s;
+}
+.dq-dots b.on {
+  background: var(--accent);
+}
+.dq-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--down2);
+}
+.dq-out i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--down);
+}
+
+/* the black card */
+.bc {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.bc-stage {
+  position: relative;
+  perspective: 1500px;
+  display: grid;
+  place-items: center;
+  padding: 34px 26px 26px;
+}
+.bc-tilt {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 540px);
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bc-ghost {
+  position: absolute;
+  z-index: 1;
+  width: min(86%, 500px);
+  aspect-ratio: 1.586;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #18181b, #0b0b0d);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05), 0 40px 70px -40px rgb(0 0 0 / 0.9);
+  transform: translate(34px, 34px) rotate(6deg);
+  opacity: 0.55;
+}
+.bc-ghost.g2 {
+  transform: translate(62px, 58px) rotate(11deg);
+  opacity: 0.25;
+}
+.bc-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.586;
+  border-radius: 22px;
+  container-type: inline-size;
+  overflow: hidden;
+  color: #f4f4f5;
+  background:
+    radial-gradient(130% 120% at 0% 0%, rgb(255 255 255 / 0.11), transparent 46%),
+    radial-gradient(90% 90% at 100% 110%, rgb(255 255 255 / 0.05), transparent 60%),
+    linear-gradient(135deg, #222226 0%, #101012 46%, #18181b 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.6),
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 70px 110px -50px rgb(0 0 0 / 0.95),
+    0 30px 50px -30px rgb(0 0 0 / 0.8);
+  font-family: var(--sans);
+}
+.bc-micro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bc-micro path {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.045;
+  stroke-width: 1;
+}
+.bc-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.bc-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent calc(var(--mx, 0.3) * 100% - 30%),
+    rgb(255 255 255 / 0.075) calc(var(--mx, 0.3) * 100%),
+    transparent calc(var(--mx, 0.3) * 100% + 30%)
+  );
+}
+.bc-top {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  top: 6.4cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqw;
+  font-weight: 600;
+  font-size: 2.6cqw;
+  letter-spacing: 0.32em;
+  color: rgb(255 255 255 / 0.82);
+}
+.bc-brand svg {
+  width: 4.4cqw;
+  height: 4.4cqw;
+}
+.bc-no {
+  font-size: 2.3cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.5);
+}
+.bc-mid {
+  position: absolute;
+  left: 7cqw;
+  right: 30cqw;
+  top: 21cqw;
+}
+.bc-ticker {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 12.5cqw;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9de 48%, #8e8e96 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.25cqw 0 rgb(0 0 0 / 0.55));
+  animation: bc-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bc-only {
+  margin-top: 2cqw;
+  font-size: 2.7cqw;
+  color: rgb(255 255 255 / 0.55);
+}
+.bc-holo {
+  position: absolute;
+  right: 7cqw;
+  top: 20cqw;
+  width: 17cqw;
+  aspect-ratio: 1;
+  border-radius: 3.4cqw;
+  overflow: hidden;
+  background: conic-gradient(from var(--ha, 120deg), #9fb4ff, #f6b8e6, #a8f0d8, #fde7a6, #b9a6ff, #9fb4ff);
+  filter: saturate(0.55) brightness(0.95);
+  opacity: 0.62;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+}
+.bc-holo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.35), transparent 40%, rgb(0 0 0 / 0.25));
+  mix-blend-mode: overlay;
+}
+.bc-holo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bc-holo path {
+  fill: none;
+  stroke: #1a1630;
+  stroke-opacity: 0.45;
+  stroke-width: 0.7;
+}
+.bc-fields {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  bottom: 6.6cqw;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 4cqw;
+}
+.bc-fields span {
+  display: block;
+  font-size: 1.75cqw;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.38);
+  margin-bottom: 1cqw;
+}
+.bc-fields b {
+  display: block;
+  font-weight: 500;
+  font-size: 2.65cqw;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.88);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.7);
+  white-space: nowrap;
+}
+.bc-free .bc-ticker {
+  background: none;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.55);
+  filter: none;
+}
+.bc-free .bc-holo {
+  filter: grayscale(1) brightness(0.6);
+  opacity: 0.3;
+}
+.bc-free .bc-only {
+  color: var(--ok);
+}
+@keyframes bc-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.1em);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .dq {
+    height: 50px;
+    padding: 0 12px 0 14px;
+  }
+  .dq-in {
+    font-size: calc(19px * var(--display-scale));
+  }
+  .bc-stage {
+    padding: 14px 18px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bc-ticker {
+    animation: none;
+  }
+}
+
+.deed-stage {
+  padding: 18px 30px 30px 10px;
+}
+.deed-sec-wrap .bc-stage {
+  align-self: center;
+}
+.launch-deed .bc-card {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+@media (max-width: 980px) {
+  .hero-r:has(.deedvis) {
+    height: auto;
+    min-height: 0;
+  }
+  .hero-r .deedvis.vis-fit {
+    position: relative;
+    inset: auto;
+  }
+}
+.bc-stage {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+@media (max-width: 980px) {
+  .bc-ghost {
+    transform: translate(14px, 16px) rotate(3deg);
+  }
+  .bc-ghost.g2 {
+    display: none;
+  }
+}

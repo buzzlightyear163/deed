@@ -214,26 +214,6 @@ export const themes = {
     ok: "#8ee0b2",
     down: "#ff6b6b",
   }),
-  // Deeds, registries, official documents. Ink black, ivory engraving, an antique-gold seal (DEED).
-  ink: dark({
-    bg: "#08090b",
-    bg2: "#0b0c0f",
-    panel: "#111216",
-    panel2: "#16171c",
-    panel3: "#1d1e24",
-    text: "#f3ede1",
-    soft: "#cfc7b6",
-    muted: "#978f7f",
-    dim: "#615c53",
-    accent: "#e2d2ae",
-    accent2: "#efe4cb",
-    accent3: "#fbf6ea",
-    brand: "#c39a55",
-    brand2: "#8a6630",
-    onAccent: "#1d1508",
-    ok: "#a7d7b6",
-    down: "#e8806f",
-  }),
   // Light, editorial, trust.
   paper: {
     mode: "light",
@@ -258,32 +238,8 @@ export const themes = {
 } satisfies Record<string, Theme>;
 
 export type ThemeName = keyof typeof themes;
-export type Decor = "contours" | "rings" | "grid" | "dots" | "guilloche" | "none";
-export const DECORS: Decor[] = ["contours", "rings", "grid", "dots", "guilloche", "none"];
-
-// A banknote-style rosette: bands of interlaced waves around one center (DEED).
-function guillocheBody() {
-  const out: string[] = [];
-  const bands = [
-    { r: 250, a: 16, n: 18 },
-    { r: 380, a: 22, n: 26 },
-    { r: 520, a: 26, n: 34 },
-    { r: 670, a: 30, n: 42 },
-  ];
-  for (const b of bands)
-    for (let k = 0; k < 4; k++) {
-      const ph = (k / 4) * Math.PI * 2;
-      const pts: string[] = [];
-      const steps = b.n * 7;
-      for (let i = 0; i <= steps; i++) {
-        const t = (i / steps) * Math.PI * 2;
-        const r = b.r + b.a * Math.sin(b.n * t + ph);
-        pts.push(`${(800 + r * Math.cos(t)).toFixed(0)} ${(800 + r * Math.sin(t)).toFixed(0)}`);
-      }
-      out.push(`<path d='M${pts.join("L")}Z'/>`);
-    }
-  return out.join("");
-}
+export type Decor = "contours" | "rings" | "grid" | "dots" | "none";
+export const DECORS: Decor[] = ["contours", "rings", "grid", "dots", "none"];
 
 function rgb(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
@@ -321,7 +277,6 @@ function decorSvg(kind: Decor, color: string, light: boolean) {
       .map((w, i) => `<rect x='${(1600 - w) / 2}' y='${(1600 - w) / 2}' width='${w}' height='${w}' rx='${[120, 160, 200, 240, 290, 340][i]}'/>`)
       .join("");
   else if (kind === "rings") body = [200, 300, 410, 530, 660, 790].map((r) => `<circle cx='800' cy='800' r='${r}'/>`).join("");
-  else if (kind === "guilloche") body = guillocheBody();
   else if (kind === "grid") body = Array.from({ length: 17 }, (_, i) => `<path d='M${i * 100} 0V1600M0 ${i * 100}H1600'/>`).join("");
   else if (kind === "dots") {
     const d: string[] = [];

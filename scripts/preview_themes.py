@@ -9,7 +9,7 @@ import _lp
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw, ImageFont
 
-ALL = ["ice", "ember", "mint", "violet", "gold", "rose", "crimson", "lime", "graphite", "ink", "paper"]
+ALL = ["ice", "ember", "mint", "violet", "gold", "rose", "crimson", "lime", "graphite", "paper"]
 PORT = 5207
 
 

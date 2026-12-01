@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Avatar, Eyebrow, Mc, Pill } from "../components/Bits";
-import { Seal } from "../components/Deed";
+import { DeedCard } from "../components/Deed";
 import { cleanTicker, deedNo, issued, useRegistry, useTickerCheck, type Deed } from "../lib/deeds";
 import { short } from "../lib/format";
 import { BRAND } from "../../shared/brand";
@@ -191,7 +191,7 @@ export default function Registry() {
         </section>
 
         <section className="reg-next">
-          <Seal className="reg-seal" spin={false} />
+          <DeedCard deed={null} ticker="PREMIUM" free className="reg-card" />
           <div>
             <h3>
               Deeds that change hands. <span className="coming mono">Coming</span>

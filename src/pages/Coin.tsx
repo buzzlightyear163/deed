@@ -9,8 +9,8 @@ import type { Buyer, CoinDetail, Holder } from "../lib/api";
 import { WATCH } from "../../shared/curve";
 import { BRAND, FEATURES, PROOF_LAUNCH, STREAK_TIERS } from "../../shared/brand";
 import { COPY } from "../brand/copy";
-import { ACTIVE_THEME, SHOT } from "../lib/preview";
-import { DeedCertificate } from "../components/Deed";
+import { ACTIVE_THEME } from "../lib/preview";
+import { TiltCard } from "../components/Deed";
 import { deedNo, issued, useRegistry } from "../lib/deeds";
 import { XIcon } from "../components/Chrome";
 
@@ -404,7 +404,7 @@ function DeedSection({ coin, sig }: { coin: CoinDetail["coin"]; sig: string | nu
   ];
   return (
     <section className="deed-sec-wrap">
-      <DeedCertificate deed={deed} ticker={t} sig={sig} spin={!SHOT} className={d ? "" : "deed-pending"} />
+      <TiltCard deed={deed} ticker={t} sig={sig} rest={{ rx: 4, ry: -7 }} className="deed-stage" />
       <div className="deed-record">
         <span className="mono hl deed-record-k">The only ${t} on {BRAND.name}</span>
         <p className="muted">No other coin can launch with this ticker on {BRAND.name}. The record below is read from the chain.</p>

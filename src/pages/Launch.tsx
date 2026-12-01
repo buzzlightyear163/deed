@@ -9,7 +9,7 @@ import { CUSTOM, ENFORCE, FEE_RATE, LL, MAX_DEV_BUY_SOL, OUR_CURVE, STANDARD_CUR
 import { BRAND, ECON, FEATURES } from "../../shared/brand";
 import { COPY } from "../brand/copy";
 import { pct, short, sol, tokens, usd } from "../lib/format";
-import { DeedCertificate } from "../components/Deed";
+import { DeedCard } from "../components/Deed";
 import { cleanTicker, deedNo, issued, useRegistry, type Outside } from "../lib/deeds";
 
 type Stage = "idle" | "upload" | "build" | "sign" | "send" | "confirm" | "register" | "done";
@@ -369,7 +369,7 @@ export default function Launch() {
             {FEATURES.deeds && (
               <div className="launch-deed">
                 <span className="k">Your deed</span>
-                <DeedCertificate
+                <DeedCard
                   deed={
                     stage === "done" && launched && byMint.get(launched.mint)
                       ? byMint.get(launched.mint)!
@@ -378,8 +378,7 @@ export default function Launch() {
                         : null
                   }
                   ticker={sym || "TICKER"}
-                  spin={false}
-                  className={ticker.state === "taken" ? "deed-held" : ""}
+                  free={!(ticker.state === "taken" || (stage === "done" && launched))}
                 />
                 <span className="hint small">
                   {ticker.state === "taken"
