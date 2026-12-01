@@ -6,7 +6,21 @@ import type { FontSet } from "../lib/fonts";
 
 // ice · ember · mint · violet · gold · rose · crimson · lime · graphite · paper
 // Or a preset with a few colors changed: { ...themes.ice, brand: "#2f6bff" }
-export const THEME: Theme = themes.graphite;
+// Graphite with the ice-blue accent from the X graphics (grafik/cfg.json, palette "graphite").
+export const THEME: Theme = {
+  ...themes.graphite,
+  bg: "#0b0c0f",
+  bg2: "#0f1115",
+  panel: "#14161b",
+  panel2: "#191c22",
+  panel3: "#20242b",
+  accent: "#9cc4e4",
+  accent2: "#c9e0f2",
+  accent3: "#eef5fb",
+  brand: "#6f9cc4",
+  brand2: "#4f6f8c",
+  onAccent: "#0b1520",
+};
 
 // bricolage · geist · syne · grotesk · unbounded · serif · plex
 export const FONTS: FontSet = "geist";
