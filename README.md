@@ -2,7 +2,7 @@
 
 **One ticker. One deed.** A launchpad on Raydium LaunchLab where every ticker launches once. The first launch holds the ticker's deed for good, so no copy can launch on DEED after it.
 
-Built from `launchpad-mall` (Vite + React + TS + Vercel functions).
+Built from `launchpad-mall` (Vite + React + TS + Vercel functions). Vercel project: `deed` (Liam Halvarsson's projects).
 
 ## What runs live
 
