@@ -3,7 +3,7 @@
 ## Name, ticker, handle, domain
 - Current: DEED ($DEED) · One ticker. One deed.
 - Alternatives: ONCE ($ONCE) · Every ticker, launched once. / TITLE ($TITLE) · Every ticker has a title. / CLAIMED ($CLAIMED) · The first launch claims it. / SOLE ($SOLE) · The only one on the pad.
-- Handles: DeedPad · usedeed · OneDeedPad · DeedLaunch
+- Handle: @OneDeedPad (https://x.com/OneDeedPad)
 - Domains: deedpad.fun · onedeed.fun · usedeed.fun · deedlaunch.fun · deed.so
 - Display name: DEED
 
