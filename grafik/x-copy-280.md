@@ -31,7 +31,7 @@ $DEED just went live on Raydium LaunchLab: a launchpad where every ticker launch
 Is your ticker free? deedpad.fun
 
 ### Reply 1 · CA · 81/280
-CA: [CA]
+CA: 7dfRoaccPMqdqNqXmHDRkmRZLkaVV352EVQNGt6zymHq
 
 One ticker. One CA. This is it.
 
@@ -46,7 +46,7 @@ What's live on DEED:
 1. First hours · CA and the core · 205/280
 The only $DEED.
 
-CA: [CA]
+CA: 7dfRoaccPMqdqNqXmHDRkmRZLkaVV352EVQNGt6zymHq
 
 A LaunchLab launchpad where each ticker launches once, so whatever you buy there is the only coin with that name.
 

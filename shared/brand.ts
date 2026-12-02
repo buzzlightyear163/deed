@@ -10,7 +10,7 @@ export const BRAND = {
     "A launchpad on Raydium LaunchLab where every ticker launches once. The first launch holds the ticker's deed for good, so no copy can launch on DEED after it.",
   domain: "deedpad.fun", // without https://. SITE_URL in Vercel overrides it
   x: "DeedPad", // X handle without @. X_URL in Vercel overrides the link
-  ca: "", // the project's own coin. TOKEN_CA in Vercel overrides it. Shown only once it exists on chain
+  ca: "7dfRoaccPMqdqNqXmHDRkmRZLkaVV352EVQNGt6zymHq", // the project's own coin. TOKEN_CA in Vercel overrides it. Shown only once it exists on chain
 };
 
 // The first coin launched through this platform, kept on the site as proof the launch flow works.
